@@ -1,127 +1,330 @@
-Python 3.15.3 (v3.15.3:3c3c05ec04b, Dec  8 2026, 09:25:35) [Clang 21.0.0 (clang-2100.1.1.101)] on darwin
-Enter "help" below or click "Help" above for more information.
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اپنی پروفائل تصویر بنائیں</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <title>سالانہ تربیتی فضلاء اجتماع 2026 | پروفائل فریم جنریٹر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #046c4e;
+            --primary-dark: #03543f;
+            --accent: #00b4a2;
+            --bg-gradient: linear-gradient(135deg, #f0fdf9 0%, #e6f4f1 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
             font-family: 'Noto Nastaliq Urdu', sans-serif;
-            background: #f0f2f5;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* پروفیشنل ہیڈر بینر */
+        header {
+            background: linear-gradient(120deg, #024634 0%, #057a55 60%, #009688 100%);
+            color: #ffffff;
+            padding: 28px 20px 65px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(4, 108, 78, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.8;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.92;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* مین ایپ کارڈ */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 920px;
+            margin: -42px auto 30px;
+            padding: 0 16px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(2, 70, 52, 0.1);
+            border: 1px solid rgba(4, 108, 78, 0.12);
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .app-card {
+                grid-template-columns: 1fr;
+                padding: 20px 16px;
+                gap: 22px;
+            }
+            header h1 { font-size: 21px; }
+        }
+
+        /* کینوس پری ویو ایریا */
+        .preview-section {
             display: flex;
             flex-direction: column;
             align-items: center;
-            min-height: 100vh;
-            padding: 20px 15px;
-            color: #1c1e21;
         }
-        .container {
-            background: #ffffff;
-            padding: 25px 20px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-        }
-        h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #0d6efd;
-            line-height: 1.8;
-        }
-        p.subtitle {
-            font-size: 13px;
-            color: #65676b;
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
+
         .canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 340px;
+            max-width: 390px;
             aspect-ratio: 1 / 1;
-            margin: 0 auto 20px;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
-            border: 2px dashed #cbd5e1;
-            background: #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            border: 3px solid #e2e8f0;
+            background-image: 
+                linear-gradient(45deg, #f1f5f9 25%, transparent 25%), 
+                linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f1f5f9 75%), 
+                linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
             cursor: grab;
             touch-action: none;
         }
+
         .canvas-wrapper:active { cursor: grabbing; }
+
         canvas {
             width: 100%;
             height: 100%;
             display: block;
         }
-        .controls {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-        .zoom-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+
+        .drag-hint {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
             background: #f8fafc;
-            padding: 8px 14px;
-            border-radius: 10px;
+            padding: 5px 14px;
+            border-radius: 20px;
             border: 1px solid #e2e8f0;
         }
-        .zoom-box span { font-size: 13px; white-space: nowrap; }
-        input[type="range"] { width: 100%; cursor: pointer; }
+
+        /* کنٹرول پینل */
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .step-title {
+            font-size: 17px;
+            color: var(--primary-dark);
+            border-bottom: 2px solid #e6f4f1;
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+        }
+
         .btn {
-            display: inline-block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             width: 100%;
-            padding: 12px;
+            padding: 13px 18px;
             font-family: inherit;
             font-size: 15px;
-            font-weight: bold;
+            font-weight: 700;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.7;
+            text-decoration: none;
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(4, 108, 78, 0.25);
+        }
+        .btn-upload:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(4, 108, 78, 0.35);
+        }
+
+        .control-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-row label {
+            font-size: 13px;
+            color: var(--text-main);
+            min-width: 65px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--primary);
+            cursor: pointer;
+            height: 6px;
+        }
+
+        .mini-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-mini {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
             cursor: pointer;
             transition: 0.2s;
-            line-height: 1.6;
         }
-        .btn-upload { background: #0d6efd; color: #fff; }
-        .btn-upload:hover { background: #0b5ed7; }
-        .btn-download { background: #198754; color: #fff; }
-        .btn-download:hover { background: #157347; }
-        .btn-download:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-mini:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+
+        .btn-download {
+            background: #0f172a;
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+        }
+        .btn-download:hover:not(:disabled) {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
+        .btn-download:disabled {
+            background: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-share {
+            background: #25d366;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 10px;
+        }
+        .btn-share:hover { background: #1ebe5d; }
+
         input[type="file"] { display: none; }
-        .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+
+        /* فوٹر */
+        footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        footer span {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>اپنی پروفائل تصویر تیار کریں</h1>
-    <p class="subtitle">اپنی تصویر منتخب کریں، فریم میں سیٹ کریں اور ڈاؤن لوڈ کریں</p>
+<header>
+    <div class="badge">24، 25، 26، 27 دسمبر 2026 • خصوصی مہم</div>
+    <h1>سالانہ تربیتی فضلاء اجتماع 2026</h1>
+    <p>جس بھی حالات رہیں گے، پاکستان کے ساتھ رہیں گے — اپنی پروفائل تصویر فریم میں لگا کر مہم کا حصہ بنیں</p>
+</header>
 
-    <div class="canvas-wrapper" id="canvasBox">
-        <canvas id="canvas" width="1080" height="1080"></canvas>
-    </div>
-
-    <div class="controls">
-        <label class="btn btn-upload">
-            📷 گیلری سے تصویر منتخب کریں
-            <input type="file" id="uploadInput" accept="image/*">
-        </label>
-
-        <div class="zoom-box">
-            <span>زوم (Zoom):</span>
-            <input type="range" id="zoomSlider" min="0.2" max="3" step="0.02" value="1">
+<main>
+    <div class="app-card">
+        <!-- بایاں/دایاں حصہ: فریم پری ویو -->
+        <div class="preview-section">
+            <div class="canvas-wrapper" id="canvasBox">
+                <canvas id="canvas" width="1080" height="1080"></canvas>
+            </div>
+            <div class="drag-hint">💡 تصویر کو انگلی یا ماؤس سے پکڑ کر دائرے میں سیٹ کریں</div>
         </div>
 
-        <button class="btn btn-download" id="downloadBtn" disabled>⬇️ تصویر ڈاؤن لوڈ کریں</button>
+        <!-- کنٹرولز اور بٹن -->
+        <div class="controls-section">
+            <h2 class="step-title">اپنی ڈی پی (DP) تیار کریں</h2>
+
+            <label class="btn btn-upload">
+                <span>📷 گیلری سے اپنی تصویر منتخب کریں</span>
+                <input type="file" id="uploadInput" accept="image/*">
+            </label>
+
+            <div class="control-box">
+                <div class="slider-row">
+                    <label>🔍 زوم:</label>
+                    <input type="range" id="zoomSlider" min="0.2" max="3" step="0.02" value="1">
+                </div>
+                <div class="mini-actions">
+                    <button type="button" class="btn-mini" id="rotateLeftBtn">↺ بائیں گھمائیں</button>
+                    <button type="button" class="btn-mini" id="rotateRightBtn">↻ دائیں گھمائیں</button>
+                    <button type="button" class="btn-mini" id="resetBtn">🔄 ری سیٹ</button>
+                </div>
+            </div>
+
+            <button class="btn btn-download" id="downloadBtn" disabled>
+                <span>⬇️ ہائی کوالٹی تصویر ڈاؤن لوڈ کریں (1080×1080)</span>
+            </button>
+
+            <a class="btn btn-share" id="whatsappShare" target="_blank" rel="noopener">
+                <span>📲 یہ لنک واٹس ایپ پر دوستوں کو شیئر کریں</span>
+            </a>
+        </div>
     </div>
-    <p class="hint">تصویر کو انگلی یا ماؤس سے کھینچ کر اوپر نیچے سیٹ کر سکتے ہیں</p>
-</div>
+</main>
+
+<footer>
+    <span>/JTRMediaOfficial</span> • پروفائل فریم پورٹل
+</footer>
 
 <script>
     const canvas = document.getElementById('canvas');
@@ -129,29 +332,60 @@ Enter "help" below or click "Help" above for more information.
     const uploadInput = document.getElementById('uploadInput');
     const zoomSlider = document.getElementById('zoomSlider');
     const downloadBtn = document.getElementById('downloadBtn');
+    const rotateLeftBtn = document.getElementById('rotateLeftBtn');
+    const rotateRightBtn = document.getElementById('rotateRightBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const whatsappShare = document.getElementById('whatsappShare');
 
+    // واٹس ایپ شیئر لنک سیٹ کرنا
+    const shareText = encodeURIComponent("سالانہ تربیتی فضلاء اجتماع 2026 کی خصوصی مہم میں شامل ہوں! اس لنک پر کلک کر کے اپنی پروفائل تصویر فریم میں لگائیں:\n" + window.location.href);
+    whatsappShare.href = `https://api.whatsapp.com/send?text=${shareText}`;
+
+    // فریم لوڈ کرنے کا اسمارٹ سسٹم (دونوں ممکنہ ناموں کو چیک کرے گا)
+    const frameCandidates = [
+        'frame.png',
+        'Profile pic final 2026@3x@3x.png',
+        'Profile%20pic%20final%202026%403x%403x.png'
+    ];
+    let candidateIndex = 0;
     const frameImg = new Image();
-    frameImg.src = 'frame.png'; // آپ کی فریم فائل کا نام
+
+    function loadNextFrameCandidate() {
+        if (candidateIndex >= frameCandidates.length) return;
+        frameImg.src = frameCandidates[candidateIndex];
+        candidateIndex++;
+    }
+
+    frameImg.onload = () => drawCanvas();
+    frameImg.onerror = () => loadNextFrameCandidate();
+    loadNextFrameCandidate();
 
     let userImg = null;
     let imgX = 540, imgY = 540;
     let scale = 1;
+    let initialScale = 1;
+    let rotation = 0;
     let isDragging = false;
     let startX, startY;
 
-    frameImg.onload = () => drawCanvas();
-
     function drawCanvas() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+        // اگر صارف نے تصویر اپلوڈ کی ہو تو پہلے وہ بنائیں
         if (userImg) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(imgX, imgY);
+            ctx.rotate((rotation * Math.PI) / 180);
             const w = userImg.width * scale;
             const h = userImg.height * scale;
-            ctx.drawImage(userImg, imgX - w / 2, imgY - h / 2, w, h);
+            ctx.drawImage(userImg, -w / 2, -h / 2, w, h);
+            ctx.restore();
         }
 
+        // اوپر فریم کی تہہ لگائیں
         if (frameImg.complete && frameImg.naturalWidth !== 0) {
             ctx.drawImage(frameImg, 0, 0, canvas.width, canvas.height);
         }
@@ -164,11 +398,12 @@ Enter "help" below or click "Help" above for more information.
         reader.onload = (event) => {
             userImg = new Image();
             userImg.onload = () => {
-                // تصویر کو خودکار طور پر کینوس کے سائز کے مطابق فٹ کرنا
-                scale = Math.max(canvas.width / userImg.width, canvas.height / userImg.height);
+                initialScale = Math.max(canvas.width / userImg.width, canvas.height / userImg.height) * 0.85;
+                scale = initialScale;
+                rotation = 0;
+                zoomSlider.min = initialScale * 0.3;
+                zoomSlider.max = initialScale * 3;
                 zoomSlider.value = scale;
-                zoomSlider.min = scale * 0.4;
-                zoomSlider.max = scale * 3;
                 imgX = canvas.width / 2;
                 imgY = canvas.height / 2;
                 downloadBtn.disabled = false;
@@ -185,7 +420,28 @@ Enter "help" below or click "Help" above for more information.
         drawCanvas();
     });
 
-    // ماؤس اور ٹچ ڈریگ (تصویر کو ادھر ادھر حرکت دینے کے لیے)
+    rotateLeftBtn.addEventListener('click', () => {
+        if (!userImg) return;
+        rotation = (rotation - 90) % 360;
+        drawCanvas();
+    });
+
+    rotateRightBtn.addEventListener('click', () => {
+        if (!userImg) return;
+        rotation = (rotation + 90) % 360;
+        drawCanvas();
+    });
+
+    resetBtn.addEventListener('click', () => {
+        if (!userImg) return;
+        scale = initialScale;
+        rotation = 0;
+        zoomSlider.value = scale;
+        imgX = canvas.width / 2;
+        imgY = canvas.height / 2;
+        drawCanvas();
+    });
+
     const getCoords = (e) => {
         const rect = canvas.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -194,42 +450,42 @@ Enter "help" below or click "Help" above for more information.
             x: (clientX - rect.left) * (canvas.width / rect.width),
             y: (clientY - rect.top) * (canvas.height / rect.height)
         };
-...     };
-... 
-...     const startDrag = (e) => {
-...         if (!userImg) return;
-...         isDragging = true;
-...         const pos = getCoords(e);
-...         startX = pos.x - imgX;
-...         startY = pos.y - imgY;
-...     };
-... 
-...     const drag = (e) => {
-...         if (!isDragging || !userImg) return;
-...         e.preventDefault();
-...         const pos = getCoords(e);
-...         imgX = pos.x - startX;
-...         imgY = pos.y - startY;
-...         drawCanvas();
-...     };
-... 
-...     const endDrag = () => { isDragging = false; };
-... 
-...     canvas.addEventListener('mousedown', startDrag);
-...     canvas.addEventListener('mousemove', drag);
-...     window.addEventListener('mouseup', endDrag);
-... 
-...     canvas.addEventListener('touchstart', startDrag, { passive: false });
-...     canvas.addEventListener('touchmove', drag, { passive: false });
-...     window.addEventListener('touchend', endDrag);
-... 
-...     // ڈاؤن لوڈ فنکشن
-...     downloadBtn.addEventListener('click', () => {
-...         const link = document.createElement('a');
-...         link.download = 'profile-frame.png';
-...         link.href = canvas.toDataURL('image/png', 1.0);
-...         link.click();
-...     });
-... </script>
-... 
-... </body>
+    };
+
+    const startDrag = (e) => {
+        if (!userImg) return;
+        isDragging = true;
+        const pos = getCoords(e);
+        startX = pos.x - imgX;
+        startY = pos.y - imgY;
+    };
+
+    const drag = (e) => {
+        if (!isDragging || !userImg) return;
+        e.preventDefault();
+        const pos = getCoords(e);
+        imgX = pos.x - startX;
+        imgY = pos.y - startY;
+        drawCanvas();
+    };
+
+    const endDrag = () => { isDragging = false; };
+
+    canvas.addEventListener('mousedown', startDrag);
+    canvas.addEventListener('mousemove', drag);
+    window.addEventListener('mouseup', endDrag);
+
+    canvas.addEventListener('touchstart', startDrag, { passive: false });
+    canvas.addEventListener('touchmove', drag, { passive: false });
+    window.addEventListener('touchend', endDrag);
+
+    downloadBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'JTR-Ijtema-2026-DP.png';
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+    });
+</script>
+
+</body>
+</html>
