@@ -1,0 +1,235 @@
+Python 3.15.3 (v3.15.3:3c3c05ec04b, Dec  8 2026, 09:25:35) [Clang 21.0.0 (clang-2100.1.1.101)] on darwin
+Enter "help" below or click "Help" above for more information.
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اپنی پروفائل تصویر بنائیں</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Nastaliq Urdu', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+            color: #1c1e21;
+        }
+        .container {
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0d6efd;
+            line-height: 1.8;
+        }
+        p.subtitle {
+            font-size: 13px;
+            color: #65676b;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px dashed #cbd5e1;
+            background: #e2e8f0;
+            cursor: grab;
+            touch-action: none;
+        }
+        .canvas-wrapper:active { cursor: grabbing; }
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .zoom-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .zoom-box span { font-size: 13px; white-space: nowrap; }
+        input[type="range"] { width: 100%; cursor: pointer; }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            line-height: 1.6;
+        }
+        .btn-upload { background: #0d6efd; color: #fff; }
+        .btn-upload:hover { background: #0b5ed7; }
+        .btn-download { background: #198754; color: #fff; }
+        .btn-download:hover { background: #157347; }
+        .btn-download:disabled { background: #94a3b8; cursor: not-allowed; }
+        input[type="file"] { display: none; }
+        .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>اپنی پروفائل تصویر تیار کریں</h1>
+    <p class="subtitle">اپنی تصویر منتخب کریں، فریم میں سیٹ کریں اور ڈاؤن لوڈ کریں</p>
+
+    <div class="canvas-wrapper" id="canvasBox">
+        <canvas id="canvas" width="1080" height="1080"></canvas>
+    </div>
+
+    <div class="controls">
+        <label class="btn btn-upload">
+            📷 گیلری سے تصویر منتخب کریں
+            <input type="file" id="uploadInput" accept="image/*">
+        </label>
+
+        <div class="zoom-box">
+            <span>زوم (Zoom):</span>
+            <input type="range" id="zoomSlider" min="0.2" max="3" step="0.02" value="1">
+        </div>
+
+        <button class="btn btn-download" id="downloadBtn" disabled>⬇️ تصویر ڈاؤن لوڈ کریں</button>
+    </div>
+    <p class="hint">تصویر کو انگلی یا ماؤس سے کھینچ کر اوپر نیچے سیٹ کر سکتے ہیں</p>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const uploadInput = document.getElementById('uploadInput');
+    const zoomSlider = document.getElementById('zoomSlider');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    const frameImg = new Image();
+    frameImg.src = 'frame.png'; // آپ کی فریم فائل کا نام
+
+    let userImg = null;
+    let imgX = 540, imgY = 540;
+    let scale = 1;
+    let isDragging = false;
+    let startX, startY;
+
+    frameImg.onload = () => drawCanvas();
+
+    function drawCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (userImg) {
+            const w = userImg.width * scale;
+            const h = userImg.height * scale;
+            ctx.drawImage(userImg, imgX - w / 2, imgY - h / 2, w, h);
+        }
+
+        if (frameImg.complete && frameImg.naturalWidth !== 0) {
+            ctx.drawImage(frameImg, 0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    uploadInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            userImg = new Image();
+            userImg.onload = () => {
+                // تصویر کو خودکار طور پر کینوس کے سائز کے مطابق فٹ کرنا
+                scale = Math.max(canvas.width / userImg.width, canvas.height / userImg.height);
+                zoomSlider.value = scale;
+                zoomSlider.min = scale * 0.4;
+                zoomSlider.max = scale * 3;
+                imgX = canvas.width / 2;
+                imgY = canvas.height / 2;
+                downloadBtn.disabled = false;
+                drawCanvas();
+            };
+            userImg.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    zoomSlider.addEventListener('input', (e) => {
+        if (!userImg) return;
+        scale = parseFloat(e.target.value);
+        drawCanvas();
+    });
+
+    // ماؤس اور ٹچ ڈریگ (تصویر کو ادھر ادھر حرکت دینے کے لیے)
+    const getCoords = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+            x: (clientX - rect.left) * (canvas.width / rect.width),
+            y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+...     };
+... 
+...     const startDrag = (e) => {
+...         if (!userImg) return;
+...         isDragging = true;
+...         const pos = getCoords(e);
+...         startX = pos.x - imgX;
+...         startY = pos.y - imgY;
+...     };
+... 
+...     const drag = (e) => {
+...         if (!isDragging || !userImg) return;
+...         e.preventDefault();
+...         const pos = getCoords(e);
+...         imgX = pos.x - startX;
+...         imgY = pos.y - startY;
+...         drawCanvas();
+...     };
+... 
+...     const endDrag = () => { isDragging = false; };
+... 
+...     canvas.addEventListener('mousedown', startDrag);
+...     canvas.addEventListener('mousemove', drag);
+...     window.addEventListener('mouseup', endDrag);
+... 
+...     canvas.addEventListener('touchstart', startDrag, { passive: false });
+...     canvas.addEventListener('touchmove', drag, { passive: false });
+...     window.addEventListener('touchend', endDrag);
+... 
+...     // ڈاؤن لوڈ فنکشن
+...     downloadBtn.addEventListener('click', () => {
+...         const link = document.createElement('a');
+...         link.download = 'profile-frame.png';
+...         link.href = canvas.toDataURL('image/png', 1.0);
+...         link.click();
+...     });
+... </script>
+... 
+... </body>
